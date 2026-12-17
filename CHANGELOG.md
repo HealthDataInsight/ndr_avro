@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use released `ndr_import` ~> 11.8 (activesupport 8.1, rubyzip 3) instead of the 2022 `feature/filename_column` fork; fixes `bundle audit` advisories
 - Bump minitest to ~> 6.0; drop the obsolete `pdf-reader != 2.10.0` pin
 - Use mise for Ruby (3.4) locally and in CI; drop `.ruby-version`; CI tests active Rubies 3.3, 3.4 and 4.0; drop Ruby < 3.3 support
+- Add a `mise run test` task
+
+### Fixed
+- MegaLinter workflow: re-lint new PR commits, lint the whole codebase on pushes to main, check out with the default token without persisting it, and drop unused `contents: write`
 
 ## [v1.0.0-rc.3] - 2022-12-19
 

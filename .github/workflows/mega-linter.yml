@@ -4,10 +4,17 @@
 name: MegaLinter
 
 "on":
-  # Trigger mega-linter at key points in the PR process
+  # Lint the whole codebase on pushes to main
+  push:
+    branches:
+      - main
+
+  # Lint the diff at key points in the PR process, including new commits
   pull_request:
     types:
       - opened
+      - synchronize
+      - reopened
       - ready_for_review
       - review_requested
 
@@ -28,10 +35,10 @@ jobs:
     name: MegaLinter
     runs-on: ubuntu-latest
 
-    # Give the default GITHUB_TOKEN write permission to commit and push, comment
-    # issues & post new PR; remove the ones you do not need
+    # Read-only contents: no step pushes, and this job runs linters over PR
+    # code. Write access is only for MegaLinter's PR comment reporter.
     permissions:
-      contents: write
+      contents: read
       issues: write
       pull-requests: write
 
@@ -40,7 +47,8 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+          # Don't leave the token in .git/config for the linters to read
+          persist-credentials: false
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
           # improve performance
