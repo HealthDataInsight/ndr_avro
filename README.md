@@ -1,5 +1,10 @@
 # NdrAvro [![Build Status](https://github.com/timgentry/ndr_avro/workflows/Test/badge.svg)](https://github.com/timgentry/ndr_avro/actions?query=workflow%3Atest)
 
+> [!IMPORTANT]
+> **This repository has been archived.**
+>
+> This has been superseded by [belt](https://github.com/HealthDataInsight/belt). This repository is no longer maintained.
+
 <!-- Way of Working: Main Badge Holder Start -->
 ![HDI Way of Working Badge](https://img.shields.io/badge/HDI_Way_of_Working-v1.1.0-%238169e3?labelColor=black)
 <!-- Way of Working: Additional Badge Holder Start -->
